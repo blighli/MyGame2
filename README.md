@@ -39,7 +39,7 @@ cmake --build build-ninja
 
 ## 运行
 
-Debug 和 Release 构建的可执行文件均输出到项目根目录的 `bin` 目录，先后构建时会覆盖同名文件。其他构建配置的输出位置由生成器默认规则决定。在 Windows 上运行 Debug 或 Release 版本：
+默认可执行文件输出目录为项目根目录的 `bin`。Debug 和 Release 均直接输出到该目录，先后构建时会覆盖同名文件。使用 Visual Studio 等多配置生成器构建其他配置（如 RelWithDebInfo）时，输出位于 `bin/<配置名>/`；单配置生成器的输出直接位于 `bin`。在 Windows 上运行 Debug 或 Release 版本：
 
 ```bat
 .\bin\MyGame2.exe
