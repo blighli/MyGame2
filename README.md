@@ -9,15 +9,17 @@
 
 在 Windows 上使用 MSVC 时，请在 Visual Studio Developer Command Prompt 中执行以下命令。
 
-## 构建
+## 构建与运行
 
 在项目根目录运行：
 
 ```bat
-make.bat
+.\make.bat
 ```
 
-也可以手动执行：
+脚本依次配置 CMake、构建 Debug 版本，然后运行 `bin\MyGame2.exe`。
+
+也可以手动执行构建：
 
 ```bat
 cmake -S . -B build
@@ -56,7 +58,7 @@ Hello, World!
 ```text
 MyGame2/
 ├── CMakeLists.txt   # CMake 项目配置
-├── make.bat         # Windows 构建脚本
+├── make.bat         # Windows 构建并运行脚本
 ├── README.md        # 项目说明
 ├── bin/             # 构建生成的可执行文件
 ├── build/           # CMake 构建目录
