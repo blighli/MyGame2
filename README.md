@@ -24,9 +24,22 @@ cmake -S . -B build
 cmake --build build --config Debug
 ```
 
+构建 Release 版本：
+
+```bat
+cmake --build build --config Release
+```
+
+以上命令适用于 Visual Studio 等多配置生成器。使用 Ninja 等单配置生成器时，在配置阶段通过 `-DCMAKE_BUILD_TYPE=Debug` 或 `-DCMAKE_BUILD_TYPE=Release` 选择构建类型，例如：
+
+```bat
+cmake -S . -B build-ninja -G Ninja -DCMAKE_BUILD_TYPE=Debug
+cmake --build build-ninja
+```
+
 ## 运行
 
-构建完成后，可执行文件输出到项目根目录的 `bin` 目录（各构建配置共用该目录）。在 Windows 上运行：
+Debug 和 Release 构建的可执行文件均输出到项目根目录的 `bin` 目录，先后构建时会覆盖同名文件。其他构建配置的输出位置由生成器默认规则决定。在 Windows 上运行 Debug 或 Release 版本：
 
 ```bat
 .\bin\MyGame2.exe
