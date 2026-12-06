@@ -1,6 +1,7 @@
 # IDE files
-.vscode
+.vscode/
 !.vscode/settings.json
+.idea/
 
 # Precompiled Headers
 *.gch
