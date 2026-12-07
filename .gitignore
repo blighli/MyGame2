@@ -1,5 +1,5 @@
 # IDE files
-.vscode/
+.vscode/*
 !.vscode/settings.json
 .idea/
 .vs/
