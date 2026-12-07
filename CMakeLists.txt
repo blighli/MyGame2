@@ -1,8 +1,11 @@
-cmake_minimum_required(VERSION 4.4)
+cmake_minimum_required(VERSION 3.28)
 
 project(MyGame2)
 
 set(CMAKE_CXX_STANDARD 11)
+
+# 为 clangd 等工具生成 compile_commands.json
+set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 
 include_directories(include)
 
