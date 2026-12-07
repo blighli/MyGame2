@@ -1,5 +1,5 @@
 {
     "clangd.arguments": [
-        "-I${workspaceFolder}/include"
+        "--compile-commands-dir=${workspaceFolder}/build"
     ]
 }

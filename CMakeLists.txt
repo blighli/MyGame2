@@ -4,6 +4,9 @@ project(MyGame2)
 
 set(CMAKE_CXX_STANDARD 11)
 
+# 为 clangd 等工具生成 compile_commands.json
+set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
+
 include_directories(include)
 
 find_package(OpenGL)
