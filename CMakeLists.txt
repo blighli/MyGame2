@@ -13,7 +13,6 @@ find_package(OpenGL)
 
 if (APPLE)
     find_library(GLFW NAMES libglfw3.a PATHS lib/apple)
-    find_library(FreeImage NAMES libfreeimage.a PATHS lib/apple)
     find_library(COCOA_FRAMEWORK Cocoa)
     find_library(IOKIT_FRAMEWORK IOKit)
     find_library(CORE_FOUNDATION_FRAMEWORK CoreFoundation)
@@ -21,17 +20,14 @@ if (APPLE)
 elseif(MSVC)
     find_library(GLFW NAMES glfw3dll.lib PATHS lib/msvc)
     find_library(assimp NAMES assimp-vc145-mt.lib PATHS lib/msvc)
-    find_library(FreeImage NAMES FreeImage.lib PATHS lib/msvc)
 elseif(MINGW)
     find_library(GLFW NAMES libglfw3.a PATHS lib/mingw)
-    find_library(FreeImage NAMES libfreeimage.a PATHS lib/mingw)
 endif()
 
 
 list(APPEND LIBS
-        "${GLFW}"
-        "${FreeImage}"
         "${OPENGL_LIBRARIES}"
+        "${GLFW}"
         "${assimp}")
 if (APPLE)
     list(APPEND LIBS
