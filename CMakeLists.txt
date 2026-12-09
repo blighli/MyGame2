@@ -20,6 +20,7 @@ if (APPLE)
     find_library(CORE_VIDEO_FRAMEWORK CoreVideo)
 elseif(MSVC)
     find_library(GLFW NAMES glfw3dll.lib PATHS lib/msvc)
+    find_library(assimp NAMES assimp-vc145-mt.lib PATHS lib/msvc)
     find_library(FreeImage NAMES FreeImage.lib PATHS lib/msvc)
 elseif(MINGW)
     find_library(GLFW NAMES libglfw3.a PATHS lib/mingw)
@@ -30,7 +31,8 @@ endif()
 list(APPEND LIBS
         "${GLFW}"
         "${FreeImage}"
-        "${OPENGL_LIBRARIES}")
+        "${OPENGL_LIBRARIES}"
+        "${assimp}")
 if (APPLE)
     list(APPEND LIBS
             "${COCOA_FRAMEWORK}"
