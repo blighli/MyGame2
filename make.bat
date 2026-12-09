@@ -1,3 +1,15 @@
+@echo off
+REM check if cmake and ninja is installed, install if not using winget
+where cmake >nul 2>nul
+if %errorlevel% neq 0 (
+    winget install --id Kitware.CMake -e
+)
+
+where ninja >nul 2>nul
+if %errorlevel% neq 0 (
+    winget install --id Ninja -e
+)
+
 if exist build rmdir /s /q build
 
 call "C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Auxiliary\Build\vcvars64.bat"
