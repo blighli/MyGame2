@@ -17,6 +17,7 @@ if (APPLE)
     find_library(IOKIT_FRAMEWORK IOKit)
     find_library(CORE_FOUNDATION_FRAMEWORK CoreFoundation)
     find_library(CORE_VIDEO_FRAMEWORK CoreVideo)
+    find_library(QUARTZ_CORE_FRAMEWORK QuartzCore REQUIRED)
 elseif(MSVC)
     find_library(GLFW NAMES glfw3dll.lib PATHS lib/msvc)
     find_library(assimp NAMES assimp-vc145-mt.lib PATHS lib/msvc)
@@ -34,7 +35,8 @@ if (APPLE)
             "${COCOA_FRAMEWORK}"
             "${IOKIT_FRAMEWORK}"
             "${CORE_FOUNDATION_FRAMEWORK}"
-            "${CORE_VIDEO_FRAMEWORK}")
+            "${CORE_VIDEO_FRAMEWORK}"
+            "${QUARTZ_CORE_FRAMEWORK}")
 endif()
 
 set(CMAKE_RUNTIME_OUTPUT_DIRECTORY "${CMAKE_SOURCE_DIR}/bin/")

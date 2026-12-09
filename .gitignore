@@ -1,6 +1,9 @@
 # macOS system files
 .DS_Store
 
+# Binary files
+bin/MyGame2*
+
 # IDE files
 .vscode/*
 !.vscode/settings.json
